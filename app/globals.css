@@ -1,0 +1,311 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 20% 99%;
+    --foreground: 240 10% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 6%;
+    --primary: 252 89% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 10%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 190 95% 55%;
+    --accent-foreground: 240 10% 6%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 252 89% 62%;
+    --chart-1: 252 89% 62%;
+    --chart-2: 190 95% 55%;
+    --chart-3: 320 85% 60%;
+    --chart-4: 43 96% 60%;
+    --chart-5: 142 76% 45%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 240 14% 5%;
+    --foreground: 240 10% 98%;
+    --card: 240 14% 7%;
+    --card-foreground: 240 10% 98%;
+    --popover: 240 14% 6%;
+    --popover-foreground: 240 10% 98%;
+    --primary: 252 92% 68%;
+    --primary-foreground: 240 14% 5%;
+    --secondary: 240 10% 12%;
+    --secondary-foreground: 240 10% 98%;
+    --muted: 240 10% 12%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 190 95% 60%;
+    --accent-foreground: 240 14% 5%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 240 10% 98%;
+    --border: 240 10% 16%;
+    --input: 240 10% 16%;
+    --ring: 252 92% 68%;
+    --chart-1: 252 92% 68%;
+    --chart-2: 190 95% 60%;
+    --chart-3: 320 90% 65%;
+    --chart-4: 43 96% 65%;
+    --chart-5: 142 72% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+}
+
+@layer utilities {
+  .gradient-brand {
+    background-image: linear-gradient(
+      135deg,
+      hsl(252 92% 68%) 0%,
+      hsl(280 85% 65%) 45%,
+      hsl(190 95% 60%) 100%
+    );
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(252 92% 72%) 0%,
+      hsl(280 90% 70%) 45%,
+      hsl(190 95% 65%) 100%
+    );
+  }
+
+  .gradient-title {
+    @apply font-bold tracking-tight gradient-text pb-2;
+  }
+
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-xl border border-border/60;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .mesh-bg {
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(
+        at 8% 12%,
+        hsla(252, 92%, 68%, 0.18) 0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 92% 15%,
+        hsla(190, 95%, 60%, 0.14) 0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 50% 90%,
+        hsla(320, 90%, 65%, 0.12) 0px,
+        transparent 50%
+      );
+  }
+
+  .grid-background {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(
+        to right,
+        hsla(252, 40%, 60%, 0.08) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        hsla(252, 40%, 60%, 0.08) 1px,
+        transparent 1px
+      );
+    background-size: 64px 64px;
+    mask-image: radial-gradient(
+      ellipse at center,
+      black 20%,
+      transparent 75%
+    );
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .glow-primary {
+    box-shadow:
+      0 0 0 1px hsl(var(--primary) / 0.25),
+      0 10px 40px -10px hsl(var(--primary) / 0.45),
+      0 0 80px -20px hsl(var(--primary) / 0.35);
+  }
+
+  .ring-soft {
+    box-shadow:
+      inset 0 1px 0 0 hsl(var(--foreground) / 0.04),
+      0 1px 2px 0 hsl(var(--foreground) / 0.05),
+      0 12px 40px -12px hsl(var(--foreground) / 0.2);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float 9s ease-in-out infinite;
+  }
+
+  .animate-marquee {
+    animation: marquee 36s linear infinite;
+  }
+
+  .animate-shine {
+    background-size: 200% 100%;
+    animation: shine 3s linear infinite;
+  }
+
+  .animate-fade-up {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fade-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  .animate-fade-in {
+    opacity: 0;
+    animation: fade-in 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    opacity: 0;
+    transform: scale(0.96);
+    animation: scale-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  .animate-blob {
+    animation: blob 18s ease-in-out infinite;
+  }
+
+  .delay-100 {
+    animation-delay: 0.1s;
+  }
+  .delay-200 {
+    animation-delay: 0.2s;
+  }
+  .delay-300 {
+    animation-delay: 0.3s;
+  }
+  .delay-500 {
+    animation-delay: 0.5s;
+  }
+  .delay-700 {
+    animation-delay: 0.7s;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shine {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.06);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-float,
+  .animate-float-slow,
+  .animate-blob,
+  .animate-marquee {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.hero-image-wrapper {
+  perspective: 1400px;
+}
+
+.hero-image {
+  transform: rotateX(14deg) scale(0.97);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.hero-image.scrolled {
+  transform: rotateX(0deg) scale(1) translateY(24px);
+}
